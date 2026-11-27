@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,62 +8,66 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <header class="hero">
-        <div class="container">
-            <p class="eyebrow">SMART CAREER MATCHING</p>
-            <h1>Find jobs that match your skills.</h1>
-            <p class="subtitle">Enter your skills and get ranked job recommendations based on skill similarity.</p>
-        </div>
+
+    <header>
+        <h1>AI Job Recommendation System</h1>
+        <p>Find the right job based on your skills</p>
     </header>
 
-    <main class="container">
-        <section class="search-card">
-            <h2>What skills do you have?</h2>
-            <p>For example: Python, SQL, HTML, communication, Excel</p>
+    <main>
+        <section class="search-box">
+            <h2>Find Your Dream Job</h2>
+
             <form method="POST">
-                <label for="skills">Your skills</label>
-                <textarea id="skills" name="skills" rows="3"
-                    placeholder="Type your skills separated by commas..." required>{{ entered_skills }}</textarea>
-                <button type="submit">Find matching jobs</button>
+                <label for="skills">Enter your skills</label>
+
+                <textarea
+                    id="skills"
+                    name="skills"
+                    placeholder="Example: Python, SQL, HTML, CSS"
+                    required>{{ entered_skills }}</textarea>
+
+                <button type="submit">Find Jobs</button>
             </form>
         </section>
 
-        {% if searched and recommendations %}
+        {% if searched %}
         <section class="results">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">YOUR RESULTS</p>
-                    <h2>Recommended jobs</h2>
-                </div>
-                <span class="count">{{ recommendations|length }} matches</span>
-            </div>
+            <h2>Recommended Jobs</h2>
 
-            {% for job in recommendations %}
-            <article class="job-card">
-                <div class="job-top">
-                    <div>
-                        <h3>{{ job.title }}</h3>
-                        <p class="company">{{ job.company }} · {{ job.location }}</p>
-                    </div>
-                    <div class="match">
-                        <strong>{{ job.match }}%</strong>
-                        <span>skill match</span>
-                    </div>
+            {% if recommendations %}
+                {% for job in recommendations %}
+                <div class="job-card">
+                    <h3>{{ job.title }}</h3>
+                    <p><strong>Company:</strong> {{ job.company }}</p>
+                    <p><strong>Location:</strong> {{ job.location }}</p>
+                    <p><strong>Skills:</strong> {{ job.skills }}</p>
+                    <p>{{ job.description }}</p>
+                    <p class="score">AI Match: {{ job.match }}%</p>
                 </div>
-                <p class="description">{{ job.description }}</p>
-                <p class="skills"><b>Required skills:</b> {{ job.skills }}</p>
-                <div class="bar"><span style="width: {{ job.match }}%"></span></div>
-            </article>
-            {% endfor %}
-            <p class="note">Match percentages are estimates based on similarity between your entered skills and the sample job requirements. They are not hiring or selection probabilities.</p>
-        </section>
-        {% elif searched %}
-        <section class="search-card">
-            <p>Please enter at least one skill to see recommendations.</p>
+                {% endfor %}
+            {% else %}
+                <p>Please enter your skills to get recommendations.</p>
+            {% endif %}
         </section>
         {% endif %}
 
-        <footer>AI-Powered Job Recommendation System · Student Project</footer>
+        <section class="history">
+            <h2>Recent Searches</h2>
+
+            {% if history %}
+                {% for item in history %}
+                <p>{{ item[0] }} <span>{{ item[1] }}</span></p>
+                {% endfor %}
+            {% else %}
+                <p>No searches yet.</p>
+            {% endif %}
+        </section>
     </main>
+
+    <footer>
+        <p>AI-Powered Job Recommendation System</p>
+    </footer>
+
 </body>
 </html>
