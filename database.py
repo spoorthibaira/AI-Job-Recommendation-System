@@ -1,9 +1,7 @@
 
 import sqlite3
 
-DATABASE = "jobs.db"
-
-
+DATABASE = "/tmp/jobs.db"
 def connect_db():
     return sqlite3.connect(DATABASE)
 
